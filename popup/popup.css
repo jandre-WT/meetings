@@ -1,0 +1,222 @@
+:root {
+  --primary-color: #6264a7;
+  --success-color: #92c353;
+  --danger-color: #e74856;
+  --bg-color: #ffffff;
+  --text-color: #242424;
+  --muted-text: #666666;
+  --border-color: #e1e1e1;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  min-height: 400px;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+
+header,
+footer {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  border-bottom: none;
+  color: var(--muted-text);
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+main {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success-color);
+}
+
+.status-indicator.recording {
+  background: var(--danger-color);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.timer {
+  text-align: center;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none;
+}
+
+.record-button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary-color);
+  color: #fff;
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.record-button:hover {
+  transform: translateY(-1px);
+}
+
+.record-button:active {
+  transform: translateY(0);
+}
+
+.record-button.recording {
+  background: var(--danger-color);
+}
+
+.record-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.tab-info {
+  color: var(--muted-text);
+}
+
+.settings details {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.settings summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.settings-content {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-content select {
+  margin-top: 6px;
+  width: 100%;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recordings h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+#recordingsList {
+  max-height: 120px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.recording-item,
+.empty-state {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.recording-item:last-child,
+.empty-state:last-child {
+  border-bottom: 0;
+}
+
+.recording-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.recording-name {
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.recording-details {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-text);
+  font-size: 11px;
+}
+
+.delete-button {
+  border: 1px solid var(--border-color);
+  background: #fff;
+  color: var(--text-color);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}

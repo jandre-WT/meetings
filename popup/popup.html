@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teams Audio Recorder</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Teams Audio Recorder</h1>
+      </header>
+
+      <main>
+        <div id="status" class="status">
+          <div class="status-indicator" id="statusIndicator"></div>
+          <span id="statusText">Ready to record</span>
+        </div>
+
+        <div id="timer" class="timer hidden">
+          <span id="duration">00:00:00</span>
+        </div>
+
+        <button id="recordButton" class="record-button">
+          <span class="button-icon" id="buttonIcon">🔴</span>
+          <span class="button-text" id="buttonText">Start Recording</span>
+        </button>
+
+        <div id="tabInfo" class="tab-info">
+          <small id="tabTitle">No active tab</small>
+        </div>
+
+        <div class="settings">
+          <details>
+            <summary>Settings</summary>
+            <div class="settings-content">
+              <label>
+                Audio Quality:
+                <select id="qualitySelect">
+                  <option value="128000">Standard (128kbps)</option>
+                  <option value="192000">High (192kbps)</option>
+                  <option value="256000">Very High (256kbps)</option>
+                </select>
+              </label>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="autoFilename" checked />
+                Auto-generate filename
+              </label>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="showIndicator" checked />
+                Show recording indicator
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <div class="recordings">
+          <h3>Recent Recordings</h3>
+          <div id="recordingsList"></div>
+        </div>
+      </main>
+
+      <footer>
+        <small>v1.0.3</small>
+      </footer>
+    </div>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
